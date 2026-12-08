@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#001f3f">
+<title>PROFFESSA | Healthcare Consulting &amp; Services</title>
+<meta name="description" content="PROFFESSA Health Services provides consulting and support services in the healthcare environment: health technology, practicing ethically, practice management and association / society management. Book a free initial consultation.">
+<meta name="author" content="PROFFESSA">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PROFFESSA | Healthcare Consulting &amp; Services">
+<meta property="og:description" content="Consulting and support services in the healthcare environment. Book a free initial consultation.">
+<meta property="og:image" content="./assets/logo.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        primary: {DEFAULT:'#309FEA', 50:'#f2f9fe', 100:'#e3f2fd', 200:'#c2e3fa', 300:'#8fcdf6', 400:'#5cb5f0', 500:'#309FEA', 600:'#1583d1', 700:'#0c6cb3', 800:'#0a4a85', 900:'#003366'},
+        navy:    {DEFAULT:'#003366', 950:'#001730', 900:'#001f3f', 800:'#002a54', 700:'#003366', 600:'#0a4a85'},
+        amber:   {DEFAULT:'#FFB358', 300:'#ffc988'},
+        coral:   {DEFAULT:'#EE6352'},
+        slate:   {DEFAULT:'#464646', 600:'#4d5b6b', 700:'#33414f'},
+        mist:    {DEFAULT:'#f2f9fe', dark:'#d5e6f3'}
+      },
+      fontFamily: {
+        display: ['Manrope', 'system-ui', 'sans-serif'],
+        sans:    ['"Open Sans"', 'system-ui', 'sans-serif']
+      }
+    }
+  }
+}
+</script>
+<style>
+  body { font-family:"Open Sans", system-ui, sans-serif; color:#33414f; background:#fff; -webkit-font-smoothing:antialiased; }
+  h1,h2,h3,h4,.font-display { font-family:Manrope, system-ui, sans-serif; letter-spacing:-.02em; }
+
+  @keyframes fadeUp { from { opacity:0; transform:translateY(32px) } to { opacity:1; transform:translateY(0) } }
+  @keyframes hubflow { to { stroke-dashoffset:-140 } }
+  @keyframes flow { to { stroke-dashoffset:-240 } }
+  @keyframes spin { to { transform:rotate(360deg) } }
+  @keyframes tilt { 0%,100% { transform:rotate(-4deg) } 50% { transform:rotate(4deg) } }
+  @keyframes blink { 0%,100% { opacity:1 } 50% { opacity:.25 } }
+  @keyframes halo { 0%,100% { box-shadow:0 0 0 10px rgba(48,159,234,.18), 0 0 0 22px rgba(48,159,234,.08) } 50% { box-shadow:0 0 0 14px rgba(48,159,234,.22), 0 0 0 30px rgba(48,159,234,.06) } }
+  @keyframes scrollDot { 0% { transform:translateY(0); opacity:1 } 80% { transform:translateY(14px); opacity:0 } 100% { opacity:0 } }
+  .fade-up { animation: fadeUp .8s cubic-bezier(.23,1,.32,1) both; }
+  .d1 { animation-delay:.08s } .d2 { animation-delay:.2s } .d3 { animation-delay:.32s } .d4 { animation-delay:.44s }
+
+  .reveal { opacity:0; transform:translateY(28px); transition: opacity .5s cubic-bezier(.23,1,.32,1), transform .5s cubic-bezier(.23,1,.32,1); }
+  .reveal.in { opacity:1; transform:none; }
+  .reveal.r2 { transition-delay:.08s } .reveal.r3 { transition-delay:.16s } .reveal.r4 { transition-delay:.24s }
+
+  .hl { color:#0c6cb3; }            /* emphasis on light */
+  .hl-d { color:#FFB358; }          /* emphasis on dark */
+  .navy-bg { background:linear-gradient(160deg,#003366 0%,#001f3f 100%); }
+
+  /* Signature motif: the plus from PROFFESSA's own mark, as a quiet field */
+  .plus { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 22v12M22 28h12' stroke='%238fcdf6' stroke-opacity='.2' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E"); }
+  .plus-light { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 22v12M22 28h12' stroke='%230c6cb3' stroke-opacity='.1' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E"); }
+
+  .hero-bg { background-image:url('./assets/hero-clinician.jpg'); background-size:cover; background-position:center 30%; background-attachment:fixed; }
+  .hero-overlay { background: linear-gradient(100deg, rgba(0,23,48,.97) 0%, rgba(0,31,63,.95) 45%, rgba(0,42,84,.92) 75%, rgba(0,51,102,.9) 100%); }
+  @media (max-width:768px) { .hero-bg { background-attachment:scroll; } }
+  .glow { position:absolute; border-radius:50%; filter:blur(90px); pointer-events:none; }
+  .panel { background:rgba(0,23,48,.55); border:1px solid rgba(143,205,246,.22); }
+
+  /* Hub (hero): the mark at the centre, one arm of the cross per service area */
+  .hub { position:relative; width:100%; max-width:500px; aspect-ratio:1/1; margin:0 auto; }
+  .hub svg { position:absolute; inset:0; width:100%; height:100%; }
+  .hub .orbit { fill:none; stroke:rgba(143,205,246,.3); stroke-width:1.2; stroke-dasharray:3 7; transform-origin:200px 200px; animation:spin 80s linear infinite; }
+  .hub .wire { fill:none; stroke:rgba(143,205,246,.4); stroke-width:3; stroke-linecap:round; }
+  .hub .pulse { fill:none; stroke:#FFB358; stroke-width:3.6; stroke-linecap:round; stroke-dasharray:20 120; animation:hubflow 2.8s linear infinite; }
+  .hub .pulse.p2 { animation-delay:-.7s } .hub .pulse.p3 { animation-delay:-1.4s } .hub .pulse.p4 { animation-delay:-2.1s }
+  .hub-core { position:absolute; left:50%; top:50%; width:24%; aspect-ratio:1/1; transform:translate(-50%,-50%); border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center; animation:halo 4s ease-in-out infinite; }
+  .hub-core img { width:68%; height:68%; object-fit:contain; }
+  .hub-node { position:absolute; transform:translate(-50%,-50%); display:block; text-align:center; padding:0; background:none; border:0; cursor:pointer; }
+  .hub-node span.lbl { position:absolute; left:50%; top:100%; margin-top:.4rem; transform:translateX(-50%); width:max-content; max-width:clamp(88px,26vw,130px); }
+  .hub-node.wide span.lbl { max-width:210px; }
+  .hub-node .tile { width:clamp(46px,15vw,72px); aspect-ratio:1/1; border-radius:50%; background:#fff; border:2px solid #8fcdf6; display:flex; align-items:center; justify-content:center; box-shadow:0 14px 30px -12px rgba(0,0,0,.6); transition:background .2s ease, border-color .2s ease, transform .25s cubic-bezier(.23,1,.32,1); }
+  .hub-node .tile i { font-size:clamp(1rem,4.4vw,1.5rem); color:#003366; }
+  .hub-node span.lbl { font-family:Manrope,sans-serif; font-weight:700; font-size:clamp(.7rem,2.9vw,.86rem); line-height:1.15; color:#fff; background:#001f3f; border-radius:8px; padding:.2rem .45rem; }
+  .hub-node[aria-pressed="true"] .tile { background:#FFB358; border-color:#FFB358; transform:scale(1.08); }
+  @media (hover:hover) { .hub-node:hover .tile { border-color:#FFB358; } }
+
+  /* Nav */
+  #main-nav { transition: background .3s ease, box-shadow .3s ease, padding .3s ease; }
+  #main-nav.scrolled { background:rgba(255,255,255,.97); box-shadow:0 6px 30px rgba(0,31,63,.08); padding-top:.6rem; padding-bottom:.6rem; }
+  #main-nav .nav-link { color:#fff; }
+  #main-nav.scrolled .nav-link { color:#003366; }
+  @media (hover:hover) { #main-nav .nav-link:hover { color:#ffc988; } #main-nav.scrolled .nav-link:hover { color:#0c6cb3; } }
+  #main-nav .logo-dark { display:none; } #main-nav .logo-light { display:block; }
+  #main-nav.scrolled .logo-dark { display:block; } #main-nav.scrolled .logo-light { display:none; }
+  #main-nav .burger-line { background:#fff; }
+  #main-nav.scrolled .burger-line { background:#003366; }
+  .nav-link { position:relative; }
+  .nav-link::after { content:''; position:absolute; left:0; bottom:-6px; width:100%; height:2px; background:#FFB358; transform:scaleX(0); transform-origin:left; transition:transform .25s cubic-bezier(.23,1,.32,1); pointer-events:none; }
+  @media (hover:hover) { .nav-link:hover::after { transform:scaleX(1); } }
+
+  #mobile-menu { max-height:0; overflow:hidden; transition:max-height .4s cubic-bezier(.23,1,.32,1); }
+  #mobile-menu.open { max-height:calc(100svh - 64px); overflow-y:auto; }
+  .burger-line { display:block; width:22px; height:2px; border-radius:2px; transition: transform .3s ease, opacity .3s ease; }
+  #burger.open .l1 { transform:translateY(6px) rotate(45deg); }
+  #burger.open .l2 { opacity:0; }
+  #burger.open .l3 { transform:translateY(-6px) rotate(-45deg); }
+
+  /* Buttons: white on the logo blue fails contrast, so filled buttons are amber with navy text, or navy with white */
+  .btn-primary { background:#FFB358; color:#001f3f; box-shadow:0 6px 22px rgba(255,179,88,.35); transition:transform .2s ease, box-shadow .2s ease, background .2s ease; }
+  @media (hover:hover) { .btn-primary:hover { transform:translateY(-2px); background:#ffc988; box-shadow:0 10px 30px rgba(255,179,88,.5); } }
+  .btn-navy { background:#003366; color:#fff; box-shadow:0 4px 20px rgba(0,31,63,.25); transition:transform .2s ease, background .2s ease; }
+  @media (hover:hover) { .btn-navy:hover { transform:translateY(-2px); background:#0a4a85; } }
+  .btn-outline { border:2px solid rgba(255,255,255,.55); color:#fff; background:rgba(0,23,48,.55); transition:transform .2s ease, background .2s ease, border-color .2s ease; }
+  @media (hover:hover) { .btn-outline:hover { transform:translateY(-2px); background:rgba(0,23,48,.85); border-color:#fff; } }
+  .btn-line { border:2px solid #003366; color:#003366; background:#fff; transition:transform .2s ease, background .2s ease, color .2s ease; }
+  @media (hover:hover) { .btn-line:hover { transform:translateY(-2px); background:#003366; color:#fff; } }
+
+  .accent-divider { width:48px; height:4px; background:linear-gradient(90deg,#EE6352,#FFB358); border-radius:4px; }
+  .tag-d { display:inline-flex; align-items:center; gap:.4rem; font-family:Manrope,sans-serif; font-size:.8rem; font-weight:700; padding:.35rem .7rem; border-radius:8px; background:rgba(0,23,48,.7); color:#fff; border:1px solid rgba(143,205,246,.4); }
+
+  /* Service tiles: each carries its own small figure */
+  .tile-card { position:relative; overflow:hidden; border-radius:28px; padding:1.75rem; transition:transform .3s cubic-bezier(.23,1,.32,1), box-shadow .3s ease; }
+  @media (min-width:640px) { .tile-card { padding:2.5rem; } }
+  @media (hover:hover) { .tile-card:hover { transform:translateY(-6px); box-shadow:0 28px 56px -22px rgba(0,31,63,.35); } }
+  .fig svg { width:100%; height:auto; display:block; }
+  .fig .ecg { fill:none; stroke:#EE6352; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:60 300; animation:flow 3.4s linear infinite; }
+  .fig .beam { transform-origin:100px 52px; animation:tilt 5s ease-in-out infinite; }
+  .fig .cell { animation:blink 2.4s ease-in-out infinite; }
+  .fig .cell.c2 { animation-delay:-.6s } .fig .cell.c3 { animation-delay:-1.2s } .fig .cell.c4 { animation-delay:-1.8s }
+  .fig .link { fill:none; stroke:#8fcdf6; stroke-width:2; }
+  .fig .link-flow { fill:none; stroke:#FFB358; stroke-width:2.6; stroke-linecap:round; stroke-dasharray:12 228; animation:flow 3s linear infinite; }
+  .fig .link-flow.f2 { animation-delay:-1s } .fig .link-flow.f3 { animation-delay:-2s }
+
+  /* Two routes in */
+  .route-svg { width:100%; height:100%; }
+  .route-line { fill:none; stroke:#c2e3fa; stroke-width:3; vector-effect:non-scaling-stroke; }
+  .route-flow { fill:none; stroke:#EE6352; stroke-width:3; stroke-linecap:round; stroke-dasharray:26 214; animation:flow 3.6s linear infinite; vector-effect:non-scaling-stroke; }
+  .route-flow.f2 { animation-delay:-1.8s }
+
+  /* FES waveform */
+  .wave-base { fill:none; stroke:rgba(143,205,246,.3); stroke-width:2.5; stroke-linejoin:round; }
+  .wave-flow { fill:none; stroke:#FFB358; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:120 600; animation:waveflow 4.5s linear infinite; }
+  @keyframes waveflow { to { stroke-dashoffset:-720 } }
+
+  .field { width:100%; border:1.5px solid #c5d6e4; border-radius:10px; padding:.8rem 1rem; font:inherit; font-size:1rem; background:#fff; color:#001f3f; transition:border-color .2s ease, box-shadow .2s ease; }
+  .field:focus { outline:none; border-color:#0c6cb3; box-shadow:0 0 0 4px rgba(48,159,234,.2); }
+  .label { display:block; font-size:.85rem; font-weight:600; color:#003366; margin-bottom:.4rem; }
+
+  .scroll-mouse { width:24px; height:38px; border:2px solid rgba(255,255,255,.6); border-radius:14px; position:relative; }
+  .scroll-mouse::after { content:''; position:absolute; left:50%; top:7px; width:4px; height:8px; margin-left:-2px; border-radius:2px; background:#FFB358; animation:scrollDot 1.8s ease-out infinite; }
+
+  #to-top { opacity:0; pointer-events:none; transform:translateY(12px); transition:opacity .3s cubic-bezier(.23,1,.32,1), transform .3s cubic-bezier(.23,1,.32,1); }
+  #to-top.show { opacity:1; pointer-events:auto; transform:none; }
+
+  section[id] { scroll-margin-top:84px; }
+  .form-status { display:none; }
+  .form-status.show { display:block; }
+
+  /* Craft floor (BUILD_RULES s10): browser surfaces, press feedback, touch */
+  ::selection { background:#FFB358; color:#001f3f; }
+  html { -webkit-tap-highlight-color:transparent; }
+  :focus-visible { outline:2px solid #0c6cb3; outline-offset:3px; border-radius:6px; }
+  .navy-bg :focus-visible, #hero :focus-visible, footer :focus-visible { outline-color:#FFB358; }
+  .btn-primary:active, .btn-navy:active, .btn-outline:active, .btn-line:active, button:active { transform:scale(.97); transition-duration:.1s; }
+  .hub-node:active { transform:translate(-50%,-50%) scale(.97); }
+  .min-h-screen { min-height:100svh; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; animation-delay:0s !important; transition-duration:.01ms !important; transition-delay:0s !important; scroll-behavior:auto !important; }
+    .fade-up, .reveal { opacity:1 !important; transform:none !important; }
+    .hub .pulse, .hub .orbit, .hub-core, .fig .ecg, .fig .beam, .fig .cell, .fig .link-flow, .route-flow, .wave-flow, .scroll-mouse::after { animation:none !important; }
+    .hero-bg { background-attachment:scroll; }
+  }
+
+  /* House glass layer (BUILD_RULES s10): floating chrome only - nav after scroll, menu sheet */
+  #main-nav.scrolled { background:rgba(255,255,255,.7) !important; -webkit-backdrop-filter:blur(20px) saturate(180%); backdrop-filter:blur(20px) saturate(180%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 10px 30px -12px rgba(0,31,63,.22); }
+  #main-nav.scrolled::after { content:''; position:absolute; left:0; right:0; top:100%; height:14px; pointer-events:none;
+    background:linear-gradient(to bottom, rgba(255,255,255,.35), rgba(255,255,255,0)); }
+  #main-nav.scrolled .nav-link { font-weight:700; }
+  #mobile-menu { background:rgba(255,255,255,.84); -webkit-backdrop-filter:blur(22px) saturate(180%); backdrop-filter:blur(22px) saturate(180%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.6); }
+  #mobile-menu > * { opacity:0; transform:scale(.97) translateY(-4px); transition:opacity .24s cubic-bezier(.23,1,.32,1), transform .24s cubic-bezier(.23,1,.32,1); }
+  #mobile-menu.open > * { opacity:1; transform:none; }
+  @media (prefers-reduced-transparency: reduce) {
+    #main-nav.scrolled, #mobile-menu { background:#fff !important; -webkit-backdrop-filter:none; backdrop-filter:none; }
+  }
+  @media (prefers-contrast: more) {
+    #main-nav.scrolled, #mobile-menu { background:#fff !important; -webkit-backdrop-filter:none; backdrop-filter:none; border-bottom:1px solid #003366; }
+  }
+  @media (prefers-reduced-motion: reduce) { #mobile-menu > * { transition:opacity .15s linear; transform:none; } }
+</style>
+  <link rel="icon" href="./assets/favicon.png">
+  <link rel="shortcut icon" href="./assets/favicon.png">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  </head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav id="main-nav" class="fixed top-0 inset-x-0 z-50 py-4">
+  <div class="max-w-7xl mx-auto px-4 sm:px-5 lg:px-8 flex items-center justify-between gap-3 sm:gap-6">
+    <a href="#hero" class="flex items-center gap-3 shrink-0" aria-label="PROFFESSA home">
+      <img src="./assets/mark.png" alt="" class="h-10 sm:h-11 w-auto" width="256" height="256">
+      <img src="./assets/wordmark-white.png" alt="PROFFESSA" class="logo-light h-[15px] sm:h-[18px] w-auto" width="505" height="56">
+      <img src="./assets/wordmark.png" alt="PROFFESSA" class="logo-dark h-[15px] sm:h-[18px] w-auto" width="505" height="56">
+    </a>
+    <div class="hidden lg:flex items-center gap-8 text-[.95rem] font-semibold whitespace-nowrap">
+      <a href="#about" class="nav-link transition-colors">What we're about</a>
+      <a href="#start" class="nav-link transition-colors">Book a session</a>
+      <a href="#fes" class="nav-link transition-colors">FES services</a>
+      <a href="#contact" class="nav-link transition-colors">Contact us</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="https://calendly.com/proffessa" target="_blank" rel="noopener" class="hidden sm:inline-flex btn-primary rounded-lg px-5 py-2.5 text-sm font-bold items-center gap-2 whitespace-nowrap"><i class="fas fa-calendar-check text-xs"></i> Book now</a>
+      <button id="burger" class="lg:hidden shrink-0 w-11 h-11 flex flex-col items-center justify-center gap-[4px]" aria-label="Open menu" aria-expanded="false">
+        <span class="burger-line l1"></span><span class="burger-line l2"></span><span class="burger-line l3"></span>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="lg:hidden">
+    <div class="px-5 py-4 flex flex-col gap-1 text-navy font-bold border-t border-mist-dark">
+      <a href="#about" class="mobile-link py-3">What we're about</a>
+      <a href="#start" class="mobile-link py-3">Book a session</a>
+      <a href="#fes" class="mobile-link py-3">FES services</a>
+      <a href="#contact" class="mobile-link py-3">Contact us</a>
+      <a href="https://calendly.com/proffessa" target="_blank" rel="noopener" class="mobile-link btn-primary rounded-lg px-5 py-3 mt-2 text-center font-bold">Book now</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section id="hero" class="relative min-h-screen flex items-center overflow-hidden bg-navy-900">
+  <div class="hero-bg absolute inset-0"></div>
+  <div class="hero-overlay absolute inset-0"></div>
+  <div class="plus absolute inset-0 pointer-events-none"></div>
+  <div class="glow w-[520px] h-[520px] bg-primary-500/20 -right-40 top-10"></div>
+  <div class="relative max-w-7xl mx-auto px-5 lg:px-8 pt-28 pb-24 lg:pt-36 grid lg:grid-cols-12 gap-12 items-center w-full">
+    <div class="lg:col-span-6 text-white">
+      <h1 class="fade-up d1 font-display font-extrabold text-[2.5rem] sm:text-6xl lg:text-[4rem] leading-[1.05]">Consulting &amp; support services in the <span class="hl-d">healthcare environment</span>.</h1>
+      <p class="fade-up d2 mt-6 text-lg text-white/85 max-w-xl leading-relaxed">PROFFESSA Health Services offers healthcare consulting and services including health technology, practicing ethically, practice management and association / society management.</p>
+      <div class="fade-up d3 mt-9 flex flex-wrap gap-4">
+        <a href="https://calendly.com/proffessa" target="_blank" rel="noopener" class="btn-primary rounded-lg px-7 py-4 font-bold inline-flex items-center gap-2"><i class="fas fa-calendar-check"></i> Book a free initial consultation</a>
+        <a href="#contact" class="btn-outline rounded-lg px-7 py-4 font-semibold inline-flex items-center gap-2"><i class="fas fa-envelope"></i> Get in touch</a>
+      </div>
+    </div>
+
+    <!-- Hub: the mark with one arm per service area -->
+    <div class="lg:col-span-6 fade-up d3">
+      <div class="panel rounded-[28px] p-4 sm:p-7" id="hub-card">
+        <p class="font-display font-bold text-white text-base sm:text-lg text-center">What we're about</p>
+        <div class="hub mt-3" role="group" aria-label="PROFFESSA's four service areas. Select one to read about it.">
+          <svg viewBox="0 0 400 400" aria-hidden="true">
+            <circle class="orbit" cx="200" cy="200" r="140"/>
+            <path class="wire" d="M200 200 L200 60"/><path class="wire" d="M200 200 L340 200"/><path class="wire" d="M200 200 L200 340"/><path class="wire" d="M200 200 L60 200"/>
+            <path class="pulse" d="M200 200 L200 60"/><path class="pulse p2" d="M200 200 L340 200"/><path class="pulse p3" d="M200 200 L200 340"/><path class="pulse p4" d="M200 200 L60 200"/>
+          </svg>
+          <div class="hub-core"><img src="./assets/mark.png" alt="PROFFESSA" width="256" height="256"></div>
+          <button type="button" class="hub-node wide" style="left:50%;top:15%" data-area="tech" aria-pressed="true"><span class="tile"><i class="fas fa-microchip"></i></span><span class="lbl">Health Technology</span></button>
+          <button type="button" class="hub-node" style="left:85%;top:50%" data-area="ethics" aria-pressed="false"><span class="tile"><i class="fas fa-scale-balanced"></i></span><span class="lbl">Practicing Ethically</span></button>
+          <button type="button" class="hub-node wide" style="left:50%;top:85%" data-area="assoc" aria-pressed="false"><span class="tile"><i class="fas fa-people-group"></i></span><span class="lbl">Association / Society Management</span></button>
+          <button type="button" class="hub-node" style="left:15%;top:50%" data-area="practice" aria-pressed="false"><span class="tile"><i class="fas fa-clipboard-list"></i></span><span class="lbl">Practice Management</span></button>
+        </div>
+        <p id="hub-note" class="mt-10 min-h-[3rem] text-center text-white text-[.95rem] font-medium" aria-live="polite">Health Technology: support with the technology used in the healthcare environment.</p>
+      </div>
+    </div>
+  </div>
+  <a href="#about" class="hidden lg:flex absolute bottom-7 left-1/2 -translate-x-1/2 flex-col items-center p-2" aria-label="Scroll to what we're about"><span class="scroll-mouse"></span></a>
+</section>
+
+<!-- ============ WHAT WE'RE ABOUT ============ -->
+<section id="about" class="relative py-24 lg:py-32 bg-white">
+  <div class="plus-light absolute inset-0 pointer-events-none"></div>
+  <div class="relative max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="max-w-2xl reveal">
+      <h2 class="font-display font-extrabold text-4xl sm:text-5xl leading-[1.05] text-navy">What we're about</h2>
+      <div class="accent-divider mt-6"></div>
+      <p class="mt-6 text-lg text-slate-600">Healthcare consulting and services, across four areas.</p>
+    </div>
+
+    <div class="mt-14 grid lg:grid-cols-12 gap-6">
+      <!-- Health Technology -->
+      <article class="tile-card reveal lg:col-span-7 bg-mist border border-mist-dark grid sm:grid-cols-2 gap-8 items-center">
+        <div>
+          <span class="w-12 h-12 rounded-2xl bg-navy text-white flex items-center justify-center"><i class="fas fa-microchip"></i></span>
+          <h3 class="mt-5 font-display font-extrabold text-2xl sm:text-3xl text-navy">Health Technology</h3>
+          <p class="mt-3 text-slate-600 leading-relaxed">Support with the technology used in the healthcare environment.</p>
+        </div>
+        <div class="fig" aria-hidden="true">
+          <svg viewBox="0 0 240 170">
+            <rect x="20" y="14" width="200" height="126" rx="14" fill="#fff" stroke="#003366" stroke-width="3"/>
+            <rect x="34" y="28" width="172" height="98" rx="6" fill="#e3f2fd"/>
+            <polyline points="40,80 78,80 90,56 104,104 118,66 128,80 200,80" fill="none" stroke="#c2e3fa" stroke-width="3" stroke-linejoin="round"/>
+            <polyline class="ecg" points="40,80 78,80 90,56 104,104 118,66 128,80 200,80"/>
+            <path d="M96 154h48" stroke="#003366" stroke-width="3" stroke-linecap="round"/><path d="M120 140v14" stroke="#003366" stroke-width="3"/>
+            <circle cx="190" cy="42" r="5" fill="#309FEA" class="cell"/>
+          </svg>
+        </div>
+      </article>
+
+      <!-- Practicing Ethically -->
+      <article class="tile-card reveal r2 lg:col-span-5 navy-bg text-white">
+        <div class="plus absolute inset-0 pointer-events-none"></div>
+        <div class="relative flex items-start justify-between gap-6">
+          <div>
+            <span class="w-12 h-12 rounded-2xl bg-amber text-navy-900 flex items-center justify-center"><i class="fas fa-scale-balanced"></i></span>
+            <h3 class="mt-5 font-display font-extrabold text-2xl sm:text-3xl">Practicing Ethically</h3>
+            <p class="mt-3 text-white/85 leading-relaxed">Guidance on practicing ethically in the healthcare environment.</p>
+          </div>
+          <div class="fig w-28 sm:w-36 shrink-0" aria-hidden="true">
+            <svg viewBox="0 0 200 180">
+              <path d="M100 40v118" stroke="#8fcdf6" stroke-width="5" stroke-linecap="round"/>
+              <path d="M62 162h76" stroke="#8fcdf6" stroke-width="5" stroke-linecap="round"/>
+              <g class="beam">
+                <path d="M34 52h132" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+                <path d="M34 52 L16 104 M34 52 L52 104" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M12 104 a22 14 0 0 0 44 0z" fill="#FFB358"/>
+                <path d="M166 52 L148 104 M166 52 L184 104" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M144 104 a22 14 0 0 0 44 0z" fill="#FFB358"/>
+              </g>
+              <circle cx="100" cy="40" r="9" fill="#309FEA"/>
+            </svg>
+          </div>
+        </div>
+      </article>
+
+      <!-- Practice Management -->
+      <article class="tile-card reveal lg:col-span-5 bg-white border border-mist-dark">
+        <div class="flex items-start justify-between gap-6">
+          <div>
+            <span class="w-12 h-12 rounded-2xl bg-primary-100 text-navy flex items-center justify-center"><i class="fas fa-clipboard-list"></i></span>
+            <h3 class="mt-5 font-display font-extrabold text-2xl sm:text-3xl text-navy">Practice Management</h3>
+            <p class="mt-3 text-slate-600 leading-relaxed">Support with managing and running a healthcare practice.</p>
+          </div>
+          <div class="fig w-28 sm:w-36 shrink-0" aria-hidden="true">
+            <svg viewBox="0 0 200 180">
+              <rect x="20" y="24" width="160" height="140" rx="16" fill="#f2f9fe" stroke="#003366" stroke-width="4"/>
+              <path d="M20 60h160" stroke="#003366" stroke-width="4"/>
+              <path d="M62 12v24M138 12v24" stroke="#003366" stroke-width="5" stroke-linecap="round"/>
+              <rect class="cell" x="40" y="76" width="32" height="24" rx="6" fill="#309FEA"/>
+              <rect class="cell c2" x="84" y="76" width="32" height="24" rx="6" fill="#c2e3fa"/>
+              <rect class="cell c3" x="128" y="76" width="32" height="24" rx="6" fill="#FFB358"/>
+              <rect class="cell c4" x="40" y="116" width="32" height="24" rx="6" fill="#c2e3fa"/>
+              <rect class="cell c2" x="84" y="116" width="32" height="24" rx="6" fill="#EE6352"/>
+              <rect class="cell c3" x="128" y="116" width="32" height="24" rx="6" fill="#309FEA"/>
+            </svg>
+          </div>
+        </div>
+      </article>
+
+      <!-- Association / Society Management -->
+      <article class="tile-card reveal r2 lg:col-span-7 bg-mist border border-mist-dark grid sm:grid-cols-2 gap-8 items-center">
+        <div class="fig sm:order-2" aria-hidden="true">
+          <svg viewBox="0 0 240 170">
+            <path class="link" d="M120 85 L40 36"/><path class="link" d="M120 85 L200 36"/><path class="link" d="M120 85 L28 110"/><path class="link" d="M120 85 L212 110"/><path class="link" d="M120 85 L78 150"/><path class="link" d="M120 85 L162 150"/>
+            <path class="link-flow" d="M40 36 L120 85"/><path class="link-flow f2" d="M212 110 L120 85"/><path class="link-flow f3" d="M78 150 L120 85"/>
+            <g fill="#fff" stroke="#003366" stroke-width="3"><circle cx="40" cy="36" r="13"/><circle cx="200" cy="36" r="13"/><circle cx="28" cy="110" r="13"/><circle cx="212" cy="110" r="13"/><circle cx="78" cy="150" r="13"/><circle cx="162" cy="150" r="13"/></g>
+            <circle cx="120" cy="85" r="26" fill="#003366"/>
+            <path d="M120 73v24M108 85h24" stroke="#FFB358" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <span class="w-12 h-12 rounded-2xl bg-navy text-white flex items-center justify-center"><i class="fas fa-people-group"></i></span>
+          <h3 class="mt-5 font-display font-extrabold text-2xl sm:text-3xl text-navy">Association / Society Management</h3>
+          <p class="mt-3 text-slate-600 leading-relaxed">Management support for healthcare associations and societies.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TWO ROUTES IN ============ -->
+<section id="start" class="relative py-24 lg:py-32 bg-mist overflow-hidden">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="max-w-2xl reveal">
+      <h2 class="font-display font-extrabold text-4xl sm:text-5xl leading-[1.05] text-navy">We would love to hear from you!</h2>
+      <div class="accent-divider mt-6"></div>
+      <p class="mt-6 text-lg text-slate-600">Two ways to start: book a session, or get in touch.</p>
+    </div>
+
+    <div class="mt-14 grid lg:grid-cols-[auto_110px_1fr_110px_auto] items-stretch gap-6 lg:gap-0">
+      <div class="reveal flex lg:flex-col items-center justify-center gap-4 text-center">
+        <span class="w-20 h-20 rounded-full bg-white border-2 border-primary-300 text-navy text-2xl flex items-center justify-center shadow-lg shadow-navy/10"><i class="fas fa-user-doctor"></i></span>
+        <span class="font-display font-bold text-navy leading-tight">You and your<br>organisation</span>
+      </div>
+      <div class="hidden lg:block" aria-hidden="true">
+        <svg class="route-svg" viewBox="0 0 100 300" preserveAspectRatio="none">
+          <path class="route-line" d="M0 150 C50 150 50 75 100 75"/><path class="route-line" d="M0 150 C50 150 50 225 100 225"/>
+          <path class="route-flow" d="M0 150 C50 150 50 75 100 75"/><path class="route-flow f2" d="M0 150 C50 150 50 225 100 225"/>
+        </svg>
+      </div>
+      <div class="lg:hidden text-center text-primary-700 text-xl" aria-hidden="true"><i class="fas fa-arrow-down"></i></div>
+
+      <div class="grid gap-6">
+        <div class="reveal rounded-[28px] navy-bg text-white p-7 sm:p-9 relative overflow-hidden">
+          <div class="plus absolute inset-0 pointer-events-none"></div>
+          <div class="relative flex flex-col sm:flex-row sm:items-center gap-6">
+            <span class="w-14 h-14 shrink-0 rounded-2xl bg-amber text-navy-900 text-xl flex items-center justify-center"><i class="fas fa-calendar-check"></i></span>
+            <div class="grow">
+              <h3 class="font-display font-extrabold text-2xl">Book a session</h3>
+              <p class="mt-2 text-white/85">Take advantage of our free initial consultation.</p>
+            </div>
+            <a href="https://calendly.com/proffessa" target="_blank" rel="noopener" class="btn-primary shrink-0 rounded-lg px-7 py-4 font-bold inline-flex items-center justify-center gap-2">Book Now <i class="fas fa-arrow-up-right-from-square text-sm"></i></a>
+          </div>
+        </div>
+        <div class="reveal r2 rounded-[28px] bg-white border border-mist-dark p-7 sm:p-9">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-6">
+            <span class="w-14 h-14 shrink-0 rounded-2xl bg-primary-100 text-navy text-xl flex items-center justify-center"><i class="fas fa-envelope-open-text"></i></span>
+            <div class="grow">
+              <h3 class="font-display font-extrabold text-2xl text-navy">Get in Touch</h3>
+              <p class="mt-2 text-slate-600">For enquiries on how we can help you and your organisation, feel free to reach out to us.</p>
+            </div>
+            <a href="#contact" class="btn-line shrink-0 rounded-lg px-7 py-4 font-bold inline-flex items-center justify-center gap-2">Contact Us <i class="fas fa-arrow-down text-sm"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:hidden text-center text-primary-700 text-xl" aria-hidden="true"><i class="fas fa-arrow-down"></i></div>
+      <div class="hidden lg:block" aria-hidden="true">
+        <svg class="route-svg" viewBox="0 0 100 300" preserveAspectRatio="none">
+          <path class="route-line" d="M0 75 C50 75 50 150 100 150"/><path class="route-line" d="M0 225 C50 225 50 150 100 150"/>
+          <path class="route-flow" d="M0 75 C50 75 50 150 100 150"/><path class="route-flow f2" d="M0 225 C50 225 50 150 100 150"/>
+        </svg>
+      </div>
+      <div class="reveal r3 flex lg:flex-col items-center justify-center gap-4 text-center">
+        <span class="w-20 h-20 rounded-full bg-white border-2 border-primary-300 flex items-center justify-center shadow-lg shadow-navy/10"><img src="./assets/mark.png" alt="" class="w-12 h-12" width="256" height="256"></span>
+        <span class="font-display font-bold text-navy leading-tight">PROFFESSA<br>Health Services</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FES ============ -->
+<section id="fes" class="relative py-24 lg:py-32 navy-bg text-white overflow-hidden">
+  <div class="plus absolute inset-0 pointer-events-none"></div>
+  <div class="glow w-[460px] h-[460px] bg-primary-500/20 -left-40 -bottom-20"></div>
+  <div class="relative max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
+    <div class="lg:col-span-5 reveal">
+      <h2 class="font-display font-extrabold text-4xl sm:text-5xl leading-[1.05]">Functional Electrical Stimulation Services</h2>
+      <div class="accent-divider mt-6"></div>
+      <p class="mt-6 text-lg text-white/85 leading-relaxed">We provide both Functional Electrical Stimulation devices, as well as Therapeutic Stimulation devices.</p>
+      <ul class="mt-7 flex flex-wrap gap-2.5" aria-label="Device types">
+        <li class="tag-d"><i class="fas fa-bolt text-amber"></i> Functional Electrical Stimulation devices</li>
+        <li class="tag-d"><i class="fas fa-wave-square text-amber"></i> Therapeutic Stimulation devices</li>
+      </ul>
+      <a href="#contact" data-subject="FES / stimulation devices" class="pick-subject mt-9 btn-primary rounded-lg px-7 py-4 font-bold inline-flex items-center gap-2"><i class="fas fa-envelope"></i> Ask about FES</a>
+    </div>
+    <div class="lg:col-span-7 reveal r2">
+      <div class="rounded-[28px] p-6 sm:p-9 bg-navy-950 border border-primary-300/20">
+        <div class="flex items-center justify-between gap-4">
+          <p class="font-display font-bold text-lg">Stimulation pulse pattern</p>
+          <span class="tag-d">Illustrative</span>
+        </div>
+        <svg class="mt-6 w-full h-auto" viewBox="0 0 720 220" role="img" aria-label="Illustrative drawing of a repeating electrical stimulation pulse pattern.">
+          <g stroke="rgba(143,205,246,.14)" stroke-width="1"><path d="M0 40h720M0 110h720M0 180h720"/><path d="M120 10v200M240 10v200M360 10v200M480 10v200M600 10v200"/></g>
+          <path class="wave-base" d="M0 110 H40 V50 H70 V170 H100 V110 H160 V50 H190 V170 H220 V110 H280 V50 H310 V170 H340 V110 H400 V50 H430 V170 H460 V110 H520 V50 H550 V170 H580 V110 H640 V50 H670 V170 H700 V110 H720"/>
+          <path class="wave-flow" d="M0 110 H40 V50 H70 V170 H100 V110 H160 V50 H190 V170 H220 V110 H280 V50 H310 V170 H340 V110 H400 V50 H430 V170 H460 V110 H520 V50 H550 V170 H580 V110 H640 V50 H670 V170 H700 V110 H720"/>
+        </svg>
+        <div class="mt-6 grid sm:grid-cols-2 gap-4">
+          <div class="rounded-2xl bg-navy-800 border border-primary-300/20 p-5 flex items-center gap-4"><span class="w-11 h-11 shrink-0 rounded-xl bg-amber text-navy-900 flex items-center justify-center"><i class="fas fa-bolt"></i></span><span class="font-display font-bold leading-tight">Functional Electrical Stimulation devices</span></div>
+          <div class="rounded-2xl bg-navy-800 border border-primary-300/20 p-5 flex items-center gap-4"><span class="w-11 h-11 shrink-0 rounded-xl bg-amber text-navy-900 flex items-center justify-center"><i class="fas fa-wave-square"></i></span><span class="font-display font-bold leading-tight">Therapeutic Stimulation devices</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="relative py-24 lg:py-32 bg-white">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="max-w-2xl reveal">
+      <h2 class="font-display font-extrabold text-4xl sm:text-5xl leading-[1.05] text-navy">Contact Us</h2>
+      <div class="accent-divider mt-6"></div>
+      <p class="mt-6 text-lg text-slate-600">Help us to reach out to you, by completing your information below.</p>
+    </div>
+    <div class="mt-12 grid lg:grid-cols-5 gap-8">
+      <div class="reveal lg:col-span-2 relative overflow-hidden rounded-[28px] navy-bg text-white p-8 sm:p-10">
+        <div class="plus absolute inset-0 pointer-events-none"></div>
+        <img src="./assets/mark.png" alt="" aria-hidden="true" class="absolute -right-16 -bottom-16 w-64 opacity-10 pointer-events-none" width="256" height="256">
+        <div class="relative flex items-center gap-3">
+          <img src="./assets/mark.png" alt="" class="h-12 w-auto" width="256" height="256">
+          <img src="./assets/wordmark-white.png" alt="PROFFESSA" class="h-5 w-auto" width="505" height="56">
+        </div>
+        <p class="relative mt-3 font-display font-semibold text-white">Healthcare Consulting &amp; Services</p>
+        <p class="relative mt-8 text-white/85 leading-relaxed">For enquiries on how we can help you and your organisation, feel free to reach out to us.</p>
+        <div class="relative mt-8 rounded-2xl bg-navy-950 border border-primary-300/20 p-6">
+          <p class="font-display font-bold text-lg">Rather talk it through?</p>
+          <p class="mt-2 text-white/85 text-[.95rem]">Take advantage of our free initial consultation.</p>
+          <a href="https://calendly.com/proffessa" target="_blank" rel="noopener" class="mt-5 btn-primary rounded-lg px-6 py-3.5 font-bold inline-flex items-center gap-2"><i class="fas fa-calendar-check"></i> Book Now</a>
+        </div>
+      </div>
+
+      <form id="contact-form" class="reveal r2 lg:col-span-3 rounded-[28px] border border-mist-dark p-7 sm:p-10 space-y-5 bg-white shadow-xl shadow-navy/5" action="javascript:void(0)"><div style="position:absolute;left:-9999px;top:-9999px;height:0;width:0;overflow:hidden;"><input type="text" name="website_url_hp" tabindex="-1" autocomplete="off"></div>
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div><label class="label" for="c-first">First name *</label><input id="c-first" name="First name" class="field" required autocomplete="given-name"></div>
+          <div><label class="label" for="c-last">Last name *</label><input id="c-last" name="Last name" class="field" required autocomplete="family-name"></div>
+          <div><label class="label" for="c-phone">Cell number *</label><input id="c-phone" name="Cell number" type="tel" class="field" required autocomplete="tel"></div>
+          <div><label class="label" for="c-email">Email address *</label><input id="c-email" name="Email address" type="email" class="field" required autocomplete="email"></div>
+        </div>
+        <div><label class="label" for="c-subject">What would you like help with?</label>
+          <select id="c-subject" name="Interest" class="field">
+            <option value="">Select...</option>
+            <option>Health Technology</option>
+            <option>Practicing Ethically</option>
+            <option>Practice Management</option>
+            <option>Association / Society Management</option>
+            <option>FES / stimulation devices</option>
+          </select></div>
+        <div><label class="label" for="c-msg">Message</label><textarea id="c-msg" name="Message" rows="4" class="field"></textarea></div>
+        <div class="vpc-spam-check" style="margin-top:12px;margin-bottom:8px;"><label for="vpc-spam" class="label">Spam check: what is 3 + 8? *</label><input id="vpc-spam" type="text" inputmode="numeric" name="antispam_answer" required autocomplete="off" placeholder="Your answer" class="field"></div><button type="submit" class="btn-navy w-full sm:w-auto rounded-lg px-8 py-4 font-bold inline-flex items-center justify-center gap-2"><i class="fas fa-paper-plane"></i> Send message</button>
+        <p class="form-status rounded-xl bg-primary-100 text-navy-900 px-4 py-3 text-sm" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="relative bg-navy-900 text-white/80 pt-20 pb-28 overflow-hidden">
+  <div class="plus absolute inset-0 pointer-events-none opacity-60"></div>
+  <div class="relative max-w-7xl mx-auto px-5 lg:px-8 grid md:grid-cols-12 gap-10">
+    <div class="md:col-span-6">
+      <a href="#hero" class="inline-flex items-center gap-3" aria-label="PROFFESSA home">
+        <img src="./assets/mark.png" alt="" class="h-12 w-auto" width="256" height="256">
+        <img src="./assets/wordmark-white.png" alt="PROFFESSA" class="h-5 w-auto" width="505" height="56">
+      </a>
+      <p class="mt-6 text-sm leading-relaxed max-w-md">PROFFESSA Health Services. Providing consulting &amp; support services in the healthcare environment.</p>
+    </div>
+    <div class="md:col-span-3">
+      <h4 class="font-display font-bold text-white">Explore</h4>
+      <ul class="mt-5 space-y-2.5 text-sm">
+        <li><a href="#about" class="inline-block py-3 -my-3 hover:text-amber-300 transition-colors">What we're about</a></li>
+        <li><a href="#start" class="inline-block py-3 -my-3 hover:text-amber-300 transition-colors">Book a session</a></li>
+        <li><a href="#fes" class="inline-block py-3 -my-3 hover:text-amber-300 transition-colors">FES services</a></li>
+      </ul>
+    </div>
+    <div class="md:col-span-3">
+      <h4 class="font-display font-bold text-white">Get in touch</h4>
+      <ul class="mt-5 space-y-2.5 text-sm">
+        <li><a href="https://calendly.com/proffessa" target="_blank" rel="noopener" class="inline-block py-3 -my-3 hover:text-amber-300 transition-colors"><i class="fas fa-calendar-check text-amber mr-2"></i>Book a free consultation</a></li>
+        <li><a href="#contact" class="inline-block py-3 -my-3 hover:text-amber-300 transition-colors"><i class="fas fa-envelope text-amber mr-2"></i>Contact form</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="relative max-w-7xl mx-auto px-5 lg:px-8 mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between gap-3 text-xs text-white/80">
+    <p>&copy; 2026 PROFFESSA. All rights reserved.</p>
+    <p>Website by <a href="https://vantagepc.co.za" target="_blank" rel="noopener" class="text-white hover:text-amber-300 transition-colors">Vantage Point Consulting</a></p>
+  </div>
+</footer>
+
+<button id="to-top" class="fixed left-[22px] bottom-[22px] z-40 w-11 h-11 rounded-full bg-navy text-white shadow-lg shadow-navy/30" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+<script>
+(function(){
+  var nav=document.getElementById('main-nav');
+  var toTop=document.getElementById('to-top');
+  function onScroll(){
+    var y=window.scrollY;
+    nav.classList.toggle('scrolled', y>40 || nav.dataset.solid==='1');
+    toTop.classList.toggle('show', y>600);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  toTop.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id=a.getAttribute('href'); if(id.length<2) return;
+      var el=document.querySelector(id); if(!el) return;
+      e.preventDefault();
+      window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 70, behavior:'smooth'});
+    });
+  });
+
+  var burger=document.getElementById('burger'), menu=document.getElementById('mobile-menu');
+  function setMenu(open){ menu.classList.toggle('open', open); burger.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open?'Close menu':'Open menu'); if(open) nav.classList.add('scrolled'); else onScroll(); }
+  burger.addEventListener('click', function(){ setMenu(!menu.classList.contains('open')); });
+  menu.querySelectorAll('.mobile-link').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
+
+  var io=new IntersectionObserver(function(entries){ entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{threshold:.1, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  // Hub: one arm of the mark per service area.
+  var AREAS={
+    tech:'Health Technology: support with the technology used in the healthcare environment.',
+    ethics:'Practicing Ethically: guidance on practicing ethically in the healthcare environment.',
+    practice:'Practice Management: support with managing and running a healthcare practice.',
+    assoc:'Association / Society Management: management support for healthcare associations and societies.'
+  };
+  var hubNote=document.getElementById('hub-note'), nodes=document.querySelectorAll('.hub-node');
+  nodes.forEach(function(b){ b.addEventListener('click', function(){
+    nodes.forEach(function(o){ o.setAttribute('aria-pressed', o===b); });
+    hubNote.textContent=AREAS[b.dataset.area];
+  }); });
+
+  // Buttons that pre-select the form's interest (e.g. FES).
+  document.querySelectorAll('.pick-subject').forEach(function(a){ a.addEventListener('click', function(){
+    var s=document.getElementById('c-subject'); if(!s) return;
+    Array.prototype.forEach.call(s.options, function(o,i){ if(o.text===a.dataset.subject) s.selectedIndex=i; });
+  }); });
+
+  // PROFFESSA publishes no email address or phone number, so this preview cannot hand the message to a
+  // mail client the way the other builds do. It says so plainly and points to the live booking page.
+  // At launch the form is wired to the client's inbox. The anti-spam listener (injected later) runs
+  // after this one and cancels the submit when it fails, so wait a tick and check.
+  var form=document.getElementById('contact-form');
+  if(form){
+    var status=form.querySelector('.form-status');
+    form.addEventListener('submit', function(ev){
+      setTimeout(function(){
+        if(ev.defaultPrevented) return;
+        var who=(form.elements['First name']||{}).value||'';
+        status.innerHTML='Thank you'+(who?', '+who.replace(/[<>&"]/g,''):'')+'. This preview site is not yet connected to PROFFESSA\'s inbox, so your details have not been sent. To reach PROFFESSA today, <a href="https://calendly.com/proffessa" target="_blank" rel="noopener" class="font-bold underline">book a free initial consultation</a>.';
+        status.classList.add('show');
+      }, 0);
+    });
+  }
+})();
+</script>
+
+<script>
+(function(){
+  var _lt=Date.now();
+  var _ans=11;
+  document.querySelectorAll('form').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      var hp=f.querySelector('[name="website_url_hp"]');
+      if(hp&&hp.value){e.preventDefault();return false;}
+      if(Date.now()-_lt<3000){e.preventDefault();alert('Please wait a moment before submitting.');return false;}
+      var ma=f.querySelector('[name="antispam_answer"]');
+      if(ma&&parseInt(ma.value)!==_ans){e.preventDefault();alert('Incorrect answer. Please try again.');ma.focus();return false;}
+    });
+  });
+})();
+</script>
+
+<!-- Chatbot Widget -->
+<style>
+  #chatbot-btn { position:fixed; bottom:24px; right:24px; width:62px; height:62px; border-radius:50%; overflow:hidden; padding:0; display:flex; align-items:center; justify-content:center; background:#003366; color:#fff; border:2px solid #309FEA; cursor:pointer; box-shadow:0 4px 18px rgba(0,0,0,0.30); font-size:26px; z-index:1000; transition:transform .3s ease-out, box-shadow .3s ease-out, background-color .3s ease-out; }
+  #chatbot-btn-logo { width:78%; height:78%; object-fit:contain; display:block; }
+  #chatbot-label { position:fixed; bottom:98px; right:24px; background:#309FEA; color:#111111; font-weight:700; font-size:13px; padding:8px 16px; border-radius:20px; cursor:pointer; z-index:1000; box-shadow:0 4px 14px rgba(0,0,0,0.28); white-space:nowrap; font-family:inherit; }
+  #chatbot-btn:hover { transform:scale(1.1); box-shadow:0 6px 25px rgba(0,0,0,0.3); }
+  #chatbot-window { position:fixed; bottom:100px; right:12px; width:min(360px,calc(100vw - 24px)); max-height:min(480px,calc(100dvh - 140px)); background:#fff; border-radius:16px; box-shadow:0 10px 40px rgba(0,0,0,0.15); z-index:1000; display:none; flex-direction:column; overflow:hidden; border:1px solid #e2e8f0; }
+  #chatbot-window.open { display:flex; }
+  #chat-header { background:#309FEA; color:#fff; padding:16px 16px 12px; }
+  #chat-header h3 { margin:0; font-size:15px; font-weight:700; color:#fff; font-family:inherit; }
+  #chat-header p { margin:3px 0 0; font-size:11px; color:rgba(255,255,255,0.85); }
+  #chat-header .status { display:inline-block; width:8px; height:8px; background:#4ade80; border-radius:50%; margin-right:6px; }
+  #chat-messages { flex:1; overflow-y:auto; padding:14px; min-height:160px; max-height:260px; }
+  .chat-msg { max-width:82%; padding:10px 14px; border-radius:14px; margin-bottom:8px; font-size:13px; line-height:1.5; }
+  .chat-bot { background:#f1f5f9; color:#334155; border-bottom-left-radius:4px; }
+  .chat-user { background:#309FEA; color:#fff; margin-left:auto; border-bottom-right-radius:4px; }
+  .chat-typing { background:#f1f5f9; color:#94a3b8; border-bottom-left-radius:4px; font-style:italic; }
+  #chat-quick { border-top:1px solid #f1f5f9; padding:8px 14px; display:flex; flex-wrap:wrap; gap:4px; }
+  .chat-chip { padding:5px 10px; border:1px solid #e2e8f0; background:#fff; color:#475569; border-radius:20px; cursor:pointer; font-size:11px; transition:background-color .2s ease-out, border-color .2s ease-out, color .2s ease-out; white-space:nowrap; }
+  .chat-chip:hover { background:#309FEA; color:#fff; border-color:#309FEA; }
+  #chat-input-row { display:flex; border-top:1px solid #e2e8f0; }
+  #chat-input { flex:1; border:none; padding:12px 14px; font-size:13px; outline:none; color:#0f172a; background:#fff; caret-color:#0f172a; }
+  #chat-input::placeholder { color:#94a3b8; }
+  #chat-send { background:#309FEA; color:#fff; border:none; padding:12px 16px; cursor:pointer; font-size:14px; }
+  #chat-send:hover { opacity:0.9; }
+
+  /* --- floating widget stack (standard across all builds) --- */
+  #scrollTop, #scroll-top, .scroll-top, #backToTop, #back-to-top, .back-to-top { bottom:148px !important; right:24px !important; z-index:999 !important; }
+  @media (max-width:640px) {
+    #scrollTop, #scroll-top, .scroll-top, #backToTop, #back-to-top, .back-to-top { bottom:144px !important; right:18px !important; }
+  }
+  /* stand down while the chat panel or a full-screen drawer is open */
+  body.chat-open #scrollTop, body.chat-open #scroll-top, body.chat-open .scroll-top, body.chat-open #backToTop, body.chat-open #back-to-top, body.chat-open .back-to-top
+  { opacity:0 !important; visibility:hidden !important; pointer-events:none !important; }
+  body.overlay-open #scrollTop, body.overlay-open #scroll-top, body.overlay-open .scroll-top, body.overlay-open #backToTop, body.overlay-open #back-to-top, body.overlay-open .back-to-top,
+  body.overlay-open #chatbot-btn, body.overlay-open #chatbot-label, body.overlay-open #chatbot-window
+  { opacity:0 !important; visibility:hidden !important; pointer-events:none !important; }
+</style>
+
+<div id="chatbot-label" onclick="toggleChat()">Chat to us 👋</div><script>(function(){var l=document.getElementById('chatbot-label');function f(){var b=innerHeight+scrollY>=document.documentElement.scrollHeight-140;l.style.visibility=b?'hidden':'';}addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();})();</script><button id="chatbot-btn" onclick="toggleChat()" aria-label="Chat with PROFFESSA"><img id="chatbot-btn-logo" src="./assets/mark.png" alt="PROFFESSA" style="width:66%;height:66%;object-fit:contain"><span id="chatbot-btn-close" style="display:none;font-size:24px;line-height:1;color:#309FEA;">✕</span></button>
+<div id="chatbot-window">
+  <div id="chat-header">
+    <h3><span class="status"></span>PROFFESSA</h3>
+    <p>Usually replies instantly</p>
+  </div>
+  <div id="chat-messages">
+    <div class="chat-msg chat-bot">Hi! 👋 Welcome to PROFFESSA — ask me what PROFFESSA does or how to book a free initial consultation — or type your own question below.</div>
+  </div>
+  <div id="chat-quick">
+    <button class="chat-chip" onclick="askChip('What services do you offer?')">Services</button>
+    <button class="chat-chip" onclick="askChip('Who are you?')">About</button>
+    <button class="chat-chip" onclick="askChip('How do I book?')">Book a session</button>
+    <button class="chat-chip" onclick="askChip('How do I contact you?')">Contact</button>
+  </div>
+  <div id="chat-input-row">
+    <input id="chat-input" type="text" placeholder="Type your question..." onkeydown="if(event.key==='Enter')sendMsg()">
+    <button id="chat-send" onclick="sendMsg()">➤</button>
+  </div>
+</div>
+
+<script>
+var chatKB = [{"keywords": ["book", "booking", "session", "consultation", "appointment", "meet", "calendly", "free", "urgent", "asap", "today"], "answer": "Take advantage of our free initial consultation: <a href=\"https://calendly.com/proffessa\" target=\"_blank\" rel=\"noopener\" style=\"color:#0c6cb3;text-decoration:underline;font-weight:600\">book a session on Calendly<\/a>."}, {"keywords": ["contact", "reach", "email", "phone", "call", "number", "enquir", "touch"], "answer": "For enquiries on how we can help you and your organisation, complete the contact form on this page, or <a href=\"https://calendly.com/proffessa\" target=\"_blank\" rel=\"noopener\" style=\"color:#0c6cb3;text-decoration:underline;font-weight:600\">book a free initial consultation<\/a>."}, {"keywords": ["price", "pricing", "cost", "quote", "fee", "rate", "charge"], "answer": "PROFFESSA does not publish pricing. The initial consultation is free: <a href=\"https://calendly.com/proffessa\" target=\"_blank\" rel=\"noopener\" style=\"color:#0c6cb3;text-decoration:underline;font-weight:600\">book a session<\/a>."}, {"keywords": ["fes", "device", "devices", "therapeutic"], "answer": "We provide both Functional Electrical Stimulation devices, as well as Therapeutic Stimulation devices."}, {"keywords": ["who", "about", "company", "tell me about"], "answer": "We're PROFFESSA! PROFFESSA Health Services provides consulting and support services in the healthcare environment. That includes health technology, practicing ethically, practice management and association / society management."}, {"keywords": ["hello", "hi", "hey", "good morning", "good afternoon"], "answer": "Hello! Welcome to PROFFESSA. How can I help you today?"}, {"keywords": ["thank", "thanks", "cheers", "appreciate"], "answer": "You're welcome! Is there anything else I can help you with?"}, {"keywords": ["bye", "goodbye", "later", "that's all"], "answer": "Thanks for chatting! Don't hesitate to reach out if you need anything. Have a great day!"}, {"keywords": ["service", "offer", "do you", "what do", "provide", "help with"], "answer": "We offer: Health Technology, Practicing Ethically, Practice Management, Association / Society Management, Functional Electrical Stimulation Services. Would you like details on any specific service?"}, {"keywords": ["health", "technology"], "answer": "Health Technology: Support with the technology used in the healthcare environment."}, {"keywords": ["practicing", "ethically"], "answer": "Practicing Ethically: Guidance on practicing ethically in the healthcare environment."}, {"keywords": ["practice", "management"], "answer": "Practice Management: Support with managing and running a healthcare practice."}, {"keywords": ["association", "society", "management"], "answer": "Association / Society Management: Management support for healthcare associations and societies."}, {"keywords": ["functional", "electrical", "stimulation", "services"], "answer": "Functional Electrical Stimulation Services: We provide both Functional Electrical Stimulation devices, as well as Therapeutic Stimulation devices."}];
+
+function toggleChat(){
+  var w=document.getElementById('chatbot-window');
+  w.classList.toggle('open');
+  var _o=w.classList.contains('open');var _lg=document.getElementById('chatbot-btn-logo');if(_lg)_lg.style.display=_o?'none':'block';document.getElementById('chatbot-btn-close').style.display=_o?'block':'none';document.getElementById('chatbot-label').style.display=_o?'none':'block';document.body.classList.toggle('chat-open',_o);
+  if(w.classList.contains('open'))document.getElementById('chat-input').focus();
+}
+
+function addMsg(from,text){
+  var m=document.getElementById('chat-messages');
+  var d=document.createElement('div');
+  d.className='chat-msg '+(from==='user'?'chat-user':'chat-bot');
+  if(from==='user'){ d.textContent=text; }
+  else { d.innerHTML=text; }
+  m.appendChild(d);
+  m.scrollTop=m.scrollHeight;
+}
+
+function showTyping(){
+  var m=document.getElementById('chat-messages');
+  var d=document.createElement('div');
+  d.className='chat-msg chat-typing';
+  d.id='typing';
+  d.textContent='Typing...';
+  m.appendChild(d);
+  m.scrollTop=m.scrollHeight;
+}
+
+function hideTyping(){
+  var t=document.getElementById('typing');
+  if(t)t.remove();
+}
+
+function findAnswer(q){
+  var ql=q.toLowerCase().split(/\s+/);
+  var best=null, bestScore=0;
+  for(var i=0;i<chatKB.length;i++){
+    var score=0;
+    var keys=chatKB[i].keywords;
+    for(var j=0;j<keys.length;j++){
+      for(var w=0;w<ql.length;w++){
+        if(ql[w]===keys[j] || ql[w].indexOf(keys[j])!==-1) score+=2;
+      }
+    }
+    if(score>bestScore){ bestScore=score; best=chatKB[i]; }
+  }
+  if(best && bestScore>0) return best.answer;
+  return "That\'s a great question! I might not have the full details on that, but our team can definitely help. Fill out the contact form on this page and we\'ll get right back to you.";
+}
+
+function sendMsg(){
+  var inp=document.getElementById('chat-input');
+  var q=inp.value.trim();
+  if(!q)return;
+  addMsg('user',q);
+  inp.value='';
+  showTyping();
+  setTimeout(function(){
+    hideTyping();
+    addMsg('bot',findAnswer(q));
+  },800);
+}
+
+function askChip(q){
+  document.getElementById('chat-input').value=q;
+  sendMsg();
+}
+</script>
+
+<script>
+(function(){
+  var b=document.body;
+  var sync=function(){ b.classList.toggle('overlay-open', b.style.overflow==='hidden'); };
+  if (window.MutationObserver) {
+    new MutationObserver(sync).observe(b, {attributes:true, attributeFilter:['style']});
+  }
+  sync();
+})();
+</script>
+
+</body>
+</html>
